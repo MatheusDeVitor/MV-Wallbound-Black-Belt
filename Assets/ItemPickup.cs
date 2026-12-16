@@ -5,6 +5,7 @@ public class ItemPickup : MonoBehaviour
     public GameObject pickupText;
     public GameObject bombPrefab;
     public TextMeshProUGUI bombCounterText;
+    public float bombForce = 50f;
     private GameObject bombItem;
     private int BombCount;
 
@@ -31,12 +32,25 @@ public class ItemPickup : MonoBehaviour
                 Debug.Log("Bomb#: " + BombCount);
             }
         }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (BombCount > 0)
+            {
+                ThrowBomb();
+            }
+        }
     }
 
     void ThrowBomb()
     {
         if (bombPrefab == null) return;
-        Instantiate(bombPrefab);
+
+        GameObject newBomb = Instantiate(bombPrefab, transform.position, transform.rotation);
+        Rigidbody bombRB = newBomb.GetComponent<Rigidbody>();
+        bombRB.AddForce(transform.forward * bombForce, ForceMode.Impulse);
+        BombCount -= 1;
+        bombCounterText.text = BombCount.ToString();
     }
 
     private void OnTriggerEnter(Collider collision)
