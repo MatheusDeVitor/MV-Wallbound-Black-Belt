@@ -36,4 +36,9 @@ public class Button : MonoBehaviour
         Debug.Log(currentLevel);
         SceneManager.LoadScene(currentLevel);
     }
+
+    public void playAgainLevel2()
+    {
+        SceneManager.LoadScene(3);
+    }
 }
